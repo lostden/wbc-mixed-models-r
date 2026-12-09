@@ -1,0 +1,5 @@
+needed<-c("lme4","MASS","Matrix")
+ok<-vapply(needed,requireNamespace,logical(1),quietly=TRUE)
+print(data.frame(package=needed,available=ok,version=vapply(needed,function(p)if(ok[p])as.character(packageVersion(p)) else "missing",character(1))))
+cat("R:",as.character(getRversion()),"Cairo:",capabilities("cairo"),"\n")
+if(!all(ok))stop("Install the missing packages before running the demo.")

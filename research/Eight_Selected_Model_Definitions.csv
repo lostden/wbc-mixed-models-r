@@ -1,0 +1,9 @@
+sex,cell,model_id,identity,random_description,exact_lmer_call
+F,eosi,M027,Cubic,Correlated intercept + age slope,"lmer(eosi_pp ~ a + I(a^2) + I(a^3) + (1 + a | id), data = subset(dataset, sex == 'F'), REML = FALSE)"
+F,lymp,M035,Cubic age × birth year,Correlated intercept + age slope,"lmer(lymp_pp ~ (a + I(a^2) + I(a^3)) * b + (1 + a | id), data = subset(dataset, sex == 'F'), REML = FALSE)"
+F,mono,M003,Cubic,Intercept only,"lmer(mono_pp ~ a + I(a^2) + I(a^3) + (1 | id), data = subset(dataset, sex == 'F'), REML = FALSE)"
+F,neut,M047,Cubic age × birth year,Uncorrelated intercept + age slope,"lmer(neut_pp ~ (a + I(a^2) + I(a^3)) * b + (1 + a || id), data = subset(dataset, sex == 'F'), REML = FALSE)"
+M,eosi,M037,Linear,Uncorrelated intercept + age slope,"lmer(eosi_pp ~ a + (1 + a || id), data = subset(dataset, sex == 'M'), REML = FALSE)"
+M,lymp,M038,Quadratic,Uncorrelated intercept + age slope,"lmer(lymp_pp ~ a + I(a^2) + (1 + a || id), data = subset(dataset, sex == 'M'), REML = FALSE)"
+M,mono,M038,Quadratic,Uncorrelated intercept + age slope,"lmer(mono_pp ~ a + I(a^2) + (1 + a || id), data = subset(dataset, sex == 'M'), REML = FALSE)"
+M,neut,M038,Quadratic,Uncorrelated intercept + age slope,"lmer(neut_pp ~ a + I(a^2) + (1 + a || id), data = subset(dataset, sex == 'M'), REML = FALSE)"
